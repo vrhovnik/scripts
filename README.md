@@ -2,25 +2,26 @@
 
 [![PowerShell](https://img.shields.io/badge/PowerShell-7%2B-blue?logo=powershell)](https://learn.microsoft.com/en-us/powershell/scripting/overview)
 [![Platform](https://img.shields.io/badge/Platform-Windows-informational?logo=windows)](https://www.microsoft.com/windows)
-[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 A curated collection of PowerShell scripts for everyday tasks: Azure management, development tooling, container management, RSS reading, system administration, and more.
 
-Scripts are organized into folders by topic. Add the root folder (and all subfolders) to your system `PATH` using the provided [`Add-DirToSystemEnv.ps1`](/System/Add-DirToSystemEnv.ps1) script so you can call any script by name from any directory.
+Scripts are organized into folders by topic. Use [`Add-DirToSystemEnv.ps1`](System/Add-DirToSystemEnv.ps1) to add the repository and its subfolders to the current session's `PATH`.
 
-## 📁 Folder Structure
+## 📁 Explore the collection
 
-| Folder | Description | README |
-|--------|-------------|--------|
-| [Azure](Azure/) | Azure management scripts (VMs, networking, App Insights, email) | [Azure/README.md](Azure/README.md) |
-| [Codez](Codez/) | Development tools (build cleanup, Git pull, cheat sheets, containers) | [Codez/README.md](Codez/README.md) |
-| [Containers](Containers/) | Docker container management (SQL Server in containers) | [Containers/README.md](Containers/README.md) |
-| [Kubernetes](Kubernetes/) | Kubernetes command references | [Kubernetes/README.md](Kubernetes/README.md) |
-| [Office](Office/) | Office document automation (extract images from Word) | [Office/README.md](Office/README.md) |
-| [Profiles](Profiles/) | PowerShell profile configuration | [Profiles/README.md](Profiles/README.md) |
-| [Random](Random/) | Miscellaneous utilities (weather, text-to-speech) | [Random/README.md](Random/README.md) |
-| [RSS](RSS/) | RSS feed reader for the terminal | [RSS/README.md](RSS/README.md) |
-| [System](System/) | System administration (PATH, env vars, software management) | [System/README.md](System/README.md) |
+Each guide has an overview, prerequisites, script links, and examples.
+
+| Topic | What you'll find | Guide |
+|-------|------------------|-------|
+| ☁️ [Azure](Azure/) | VMs, networking, Application Insights, and Microsoft Graph | [Azure guide](docs/Azure.md) |
+| 🧰 [Codez](Codez/) | Git, development utilities, and container builds | [Codez guide](docs/Codez.md) |
+| 🐳 [Containers](Containers/) | SQL Server databases in Docker | [Containers guide](docs/Containers.md) |
+| ☸️ [Kubernetes](Kubernetes/) | `kubectl` command references | [Kubernetes guide](docs/Kubernetes.md) |
+| 📄 [Office](Office/) | Extract images and captions from Word documents | [Office guide](docs/Office.md) |
+| ⚙️ [Profiles](Profiles/) | Reusable PowerShell profile template | [Profiles guide](docs/Profiles.md) |
+| 🌤️ [Random](Random/) | Weather and text-to-speech utilities | [Random guide](docs/Random.md) |
+| 📰 [RSS](RSS/) | Read feeds in the terminal | [RSS guide](docs/RSS.md) |
+| 🖥️ [System](System/) | Discovery, environment, and Windows administration | [System guide](docs/System.md) |
 
 ## 🔎 Script Launcher (new)
 
@@ -60,6 +61,7 @@ Optional examples:
 | [Create-IISExpressCert.ps1](Codez/Create-IISExpressCert.ps1) | Codez | Create IIS Express Development Certificate |
 | [executecs.bat](Codez/executecs.bat) | Codez | executecs.bat is a batch script to execute a C# script file using .NET |
 | [Get-PullFromGH.ps1](Codez/Get-PullFromGH.ps1) | Codez | Do Git Pull every folder inside root folder from GitHub |
+| [Get-PullFromGH.sh](Codez/Get-PullFromGH.sh) | Codez | Pull immediate child Git repositories using Bash |
 | [Remove-ObjBin.ps1](Codez/Remove-ObjBin.ps1) | Codez | Removes bin,obj folders from provided directory |
 | [Search-CheatSheet.ps1](Codez/Search-CheatSheet.ps1) | Codez | Search the cheat sheet website cheat.sh and give back the result in pwsh |
 | [New-Database.ps1](Containers/New-Database.ps1) | Containers | Create new database in a docker container and stores the connection string in environment variable / clipboard |
@@ -75,6 +77,7 @@ Optional examples:
 | [Get-EnvFromFile.ps1](System/Get-EnvFromFile.ps1) | System | Get values from .env file and store them to environment variables |
 | [Get-EnvVars.ps1](System/Get-EnvVars.ps1) | System | Get and set env files from env file |
 | [Get-FolderFilesCount.ps1](System/Get-FolderFilesCount.ps1) | System | Get directories and files count |
+| [Get-FormattedItems.ps1](System/Get-FormattedItems.ps1) | System | Display a formatted directory listing |
 | [Get-InstalledSoftware.ps1](System/Get-InstalledSoftware.ps1) | System | Get installed software list |
 | [Get-MyFolderItem.ps1](System/Get-MyFolderItem.ps1) | System | use the function to get a list of files and directories in a folder, sorted by last write time |
 | [Get-ScriptCatalog.ps1](System/Get-ScriptCatalog.ps1) | System | Builds a script catalog for this repository. |
@@ -153,7 +156,7 @@ Proposed follow-up optimizations:
 
 ## 🧪 Running Tests
 
-Each folder that contains scripts has a `tests/` subfolder with [Pester](https://pester.dev/) tests.
+The Azure, Codez, Containers, Office, Random, RSS, and System folders contain [Pester](https://pester.dev/) tests.
 
 ```powershell
 # Run tests for a single folder
